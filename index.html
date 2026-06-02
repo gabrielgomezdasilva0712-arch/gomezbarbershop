@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gomez Barbershop — Uma Nova Experiência Está Chegando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Barlow:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo: #7B2FBE;
+    --roxo-neon: #9D3FFF;
+    --roxo-escuro: #4A1080;
+    --roxo-claro: #C060FF;
+    --preto: #080808;
+    --preto-meio: #111111;
+    --preto-card: #141414;
+    --branco: #FFFFFF;
+    --cinza: #AAAAAA;
+    --cinza-claro: #E0E0E0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--preto);
+    color: var(--branco);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #2a0a4a 0%, var(--preto) 70%);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--preto));
+    pointer-events: none;
+  }
+
+  /* brush stroke bg */
+  .hero-brush {
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, #6010a0 0%, transparent 65%);
+    opacity: 0.35;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+
+  .logo {
+    margin-bottom: 28px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .logo-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 12vw, 90px);
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #fff 30%, var(--roxo-claro) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 0.95;
+  }
+
+  .logo-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 3vw, 18px);
+    letter-spacing: 10px;
+    color: var(--roxo-claro);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .scissors-icon {
+    color: var(--roxo-claro);
+    font-size: 22px;
+    margin: 0 8px;
+    display: inline-block;
+  }
+
+  .hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 7vw, 56px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.15;
+    animation: fadeUp 0.9s 0.2s ease both;
+    margin-bottom: 10px;
+  }
+
+  .hero h1 span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 12vw, 88px);
+    color: var(--roxo-claro);
+    display: block;
+    line-height: 0.9;
+    letter-spacing: 3px;
+  }
+
+  .hero-tag {
+    background: var(--roxo-escuro);
+    border: 1.5px solid var(--roxo-neon);
+    color: var(--roxo-claro);
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(11px, 2.5vw, 14px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 4px;
+    margin: 20px auto 8px;
+    display: inline-block;
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0 36px;
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  .badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    font-weight: 600;
+  }
+
+  .badge-icon {
+    width: 40px; height: 40px;
+    border: 1.5px solid var(--roxo);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: var(--roxo-claro);
+    background: rgba(100,20,180,0.15);
+  }
+
+  .vagas-tag {
+    border: 1.5px solid var(--roxo);
+    color: var(--branco);
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(12px, 3vw, 15px);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    border-radius: 4px;
+    margin-bottom: 28px;
+    display: inline-block;
+    animation: pulse-border 2.5s infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(155,60,255,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(155,60,255,0); }
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--roxo-neon);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(15px, 3.5vw, 19px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 44px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 0 24px rgba(157,63,255,0.4);
+    animation: fadeUp 0.9s 0.7s ease both;
+  }
+
+  .cta-btn:hover {
+    background: var(--roxo-claro);
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(157,63,255,0.6);
+  }
+
+  /* ── SECTION GENERIC ── */
+  section { padding: 80px 24px; }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--roxo-claro);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 7vw, 60px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--roxo-claro);
+    font-size: 1.15em;
+    letter-spacing: 2px;
+  }
+
+  .section-divider {
+    width: 60px; height: 3px;
+    background: var(--roxo-neon);
+    margin: 0 auto 40px;
+    border-radius: 2px;
+  }
+
+  /* ── FOUNDER SECTION ── */
+  .founder-section {
+    background: linear-gradient(135deg, var(--preto-meio) 0%, #1a0530 100%);
+    border-top: 1px solid #2a0a4a;
+    border-bottom: 1px solid #2a0a4a;
+  }
+
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 44px;
+  }
+
+  @media (max-width: 640px) {
+    .founder-grid { grid-template-columns: 1fr; }
+  }
+
+  .founder-card {
+    background: var(--preto-card);
+    border: 1px solid #2a0a45;
+    border-radius: 10px;
+    padding: 28px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .founder-card:hover {
+    border-color: var(--roxo-neon);
+    transform: translateY(-4px);
+  }
+
+  .founder-card-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: rgba(120,30,200,0.2);
+    border: 1.5px solid var(--roxo);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .founder-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--branco);
+    margin-bottom: 6px;
+  }
+
+  .founder-card h3 span { color: var(--roxo-claro); }
+
+  .founder-card p {
+    font-size: 14px;
+    color: var(--cinza);
+    line-height: 1.6;
+  }
+
+  .founder-cta {
+    margin-top: 44px;
+    text-align: center;
+  }
+
+  .founder-cta p {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(18px, 4vw, 24px);
+    font-weight: 400;
+    color: var(--cinza-claro);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .founder-cta em {
+    font-style: italic;
+    color: var(--roxo-claro);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4em;
+    letter-spacing: 3px;
+  }
+
+  /* ── NOT JUST A CUT ── */
+  .cut-section {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cut-section::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #3a0860 0%, transparent 65%);
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .cut-big-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 7vw, 54px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .cut-big-title em {
+    font-style: italic;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--roxo-claro);
+    font-size: 1.3em;
+    letter-spacing: 3px;
+  }
+
+  .cut-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 420px;
+    margin: 36px auto 36px;
+    text-align: left;
+  }
+
+  .cut-benefit {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(120,30,200,0.1);
+    border: 1px solid #2a0a45;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(15px, 3.5vw, 18px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: border-color 0.3s;
+  }
+
+  .cut-benefit:hover { border-color: var(--roxo-neon); }
+
+  .cut-benefit-dot {
+    width: 10px; height: 10px;
+    background: var(--roxo-neon);
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 10px var(--roxo-neon);
+  }
+
+  .cut-tagline {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(14px, 3.5vw, 18px);
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--cinza-claro);
+  }
+
+  .cut-tagline strong {
+    color: var(--roxo-claro);
+    font-weight: 700;
+  }
+
+  /* ── NEW IN AREA ── */
+  .new-section {
+    background: var(--preto-meio);
+    border-top: 1px solid #1a0530;
+    border-bottom: 1px solid #1a0530;
+  }
+
+  .new-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(32px, 8vw, 64px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .new-title .neon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(54px, 16vw, 120px);
+    color: transparent;
+    -webkit-text-stroke: 2px var(--roxo-neon);
+    text-shadow: 0 0 20px rgba(157,63,255,0.3), 0 0 60px rgba(157,63,255,0.15);
+    display: block;
+    letter-spacing: 8px;
+    line-height: 0.9;
+  }
+
+  .new-list {
+    max-width: 480px;
+    margin: 40px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .new-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 24px;
+    border: 1px solid #2a0a45;
+    border-left: 4px solid var(--roxo-neon);
+    border-radius: 6px;
+    background: var(--preto-card);
+    transition: transform 0.2s;
+  }
+
+  .new-item:hover { transform: translateX(6px); }
+
+  .new-item-icon { font-size: 24px; }
+
+  .new-item-text {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(14px, 3.5vw, 17px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .new-cta {
+    text-align: center;
+    margin-top: 44px;
+    padding: 24px;
+    border: 1.5px solid var(--roxo);
+    border-radius: 10px;
+    background: rgba(100,20,180,0.08);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 44px;
+  }
+
+  .new-cta p {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 3vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cinza-claro);
+    margin-bottom: 16px;
+  }
+
+  /* ── SPECIAL PRICE ── */
+  .price-section { text-align: center; }
+
+  .price-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  .price-title em {
+    font-style: italic;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--roxo-claro);
+    font-size: 1.25em;
+    letter-spacing: 3px;
+  }
+
+  .price-reason {
+    max-width: 540px;
+    margin: 32px auto;
+    font-size: clamp(16px, 3.5vw, 19px);
+    color: var(--cinza-claro);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .price-reason strong {
+    color: var(--branco);
+    font-weight: 600;
+  }
+
+  .price-highlight {
+    display: inline-block;
+    background: var(--roxo-escuro);
+    border: 1.5px solid var(--roxo-neon);
+    border-radius: 8px;
+    padding: 20px 36px;
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(14px, 3vw, 17px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+
+  .price-highlight em {
+    font-style: italic;
+    color: var(--roxo-claro);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4em;
+    letter-spacing: 3px;
+    display: block;
+  }
+
+  /* ── BE FIRST ── */
+  .first-section {
+    background: linear-gradient(180deg, var(--preto) 0%, #1a0530 50%, var(--preto) 100%);
+    text-align: center;
+  }
+
+  .first-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(28px, 7vw, 56px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+
+  .first-title em {
+    font-style: italic;
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--roxo-claro);
+    font-size: 1.3em;
+    letter-spacing: 3px;
+    display: block;
+    line-height: 0.9;
+  }
+
+  .reply-box {
+    max-width: 480px;
+    margin: 40px auto;
+    background: var(--preto-card);
+    border: 1.5px solid var(--roxo);
+    border-radius: 12px;
+    padding: 32px 28px;
+  }
+
+  .reply-icon {
+    width: 72px; height: 72px;
+    border: 2px solid var(--roxo-claro);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    margin: 0 auto 20px;
+    background: rgba(120,30,200,0.15);
+  }
+
+  .reply-box p {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(13px, 3vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--cinza-claro);
+    margin-bottom: 18px;
+  }
+
+  .reply-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(120,30,200,0.2);
+    border: 2px solid var(--roxo-neon);
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(157,63,255,0.2);
+  }
+
+  .reply-tag span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 7vw, 40px);
+    color: var(--roxo-claro);
+    letter-spacing: 4px;
+  }
+
+  .reply-scissors { color: var(--roxo-claro); font-size: 24px; }
+
+  .reply-box .sub {
+    font-size: 13px;
+    color: var(--cinza);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .reply-box .sub strong { color: var(--roxo-claro); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--preto-meio);
+    border-top: 1px solid #1a0530;
+    padding: 44px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 6px;
+    background: linear-gradient(135deg, #fff 30%, var(--roxo-claro) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+  }
+
+  .footer-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    color: var(--roxo-claro);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  footer p {
+    font-size: 13px;
+    color: var(--cinza);
+    letter-spacing: 1px;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    width: 60px; height: 60px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    text-decoration: none;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 9000;
+    animation: pulse-wpp 3s infinite;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+  }
+
+  @keyframes pulse-wpp {
+    0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.7); }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── UTILITY ── */
+  .text-center { text-align: center; }
+  .mt-16 { margin-top: 16px; }
+  .mt-32 { margin-top: 32px; }
+</style>
+</head>
+<body>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/5531995946358" target="_blank" class="whatsapp-float" title="Agende pelo WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.61 1.824 6.503L4 29l7.698-1.797A12.93 12.93 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3zm0 22c-1.98 0-3.826-.543-5.413-1.486l-.388-.23-4.564 1.064 1.087-4.449-.254-.405A9.945 9.945 0 016 15c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.47-7.47c-.3-.15-1.772-.874-2.047-.972-.274-.099-.474-.149-.673.149-.2.298-.773.972-.948 1.172-.174.199-.349.224-.648.075-.3-.15-1.264-.466-2.409-1.487-.89-.795-1.49-1.775-1.665-2.074-.174-.3-.018-.461.13-.61.134-.133.3-.348.449-.522.15-.174.2-.298.3-.497.1-.199.05-.373-.025-.522-.075-.149-.673-1.622-.922-2.22-.243-.581-.49-.502-.674-.511l-.573-.01c-.2 0-.523.075-.797.373-.274.298-1.047 1.022-1.047 2.495s1.072 2.894 1.222 3.093c.15.199 2.11 3.22 5.11 4.514.714.308 1.272.492 1.706.63.717.228 1.37.196 1.886.119.575-.085 1.771-.724 2.021-1.422.25-.697.25-1.296.175-1.422-.075-.125-.274-.2-.573-.349z"/></svg>
+</a>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-brush"></div>
+
+  <div class="logo">
+    <div class="logo-title">
+      <span class="scissors-icon">✂</span> GOMEZ <span class="scissors-icon">✂</span>
+    </div>
+    <div class="logo-sub">Barbershop</div>
+  </div>
+
+  <h1>
+    Uma nova
+    <span>Experiência</span>
+    está chegando!
+  </h1>
+
+  <div class="hero-tag">✦ Cortes com valor promocional para os primeiros clientes ✦</div>
+
+  <div class="hero-badges">
+    <div class="badge">
+      <div class="badge-icon">💎</div>
+      Atendimento<br>Personalizado
+    </div>
+    <div class="badge">
+      <div class="badge-icon">⭐</div>
+      Qualidade e<br>Dedicação
+    </div>
+    <div class="badge">
+      <div class="badge-icon">🏷️</div>
+      Preços de<br>Lançamento
+    </div>
+  </div>
+
+  <div class="vagas-tag">⚡ Vagas limitadas para nossa primeira turma de clientes!</div>
+
+  <a href="https://wa.me/5531995946358" target="_blank" class="cta-btn">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.61 1.824 6.503L4 29l7.698-1.797A12.93 12.93 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3zm5.47 17.53c-.3-.15-1.772-.874-2.047-.972-.274-.099-.474-.149-.673.149-.2.298-.773.972-.948 1.172-.174.199-.349.224-.648.075-.3-.15-1.264-.466-2.409-1.487-.89-.795-1.49-1.775-1.665-2.074-.174-.3-.018-.461.13-.61.134-.133.3-.348.449-.522.15-.174.2-.298.3-.497.1-.199.05-.373-.025-.522-.075-.149-.673-1.622-.922-2.22-.243-.581-.49-.502-.674-.511l-.573-.01c-.2 0-.523.075-.797.373-.274.298-1.047 1.022-1.047 2.495s1.072 2.894 1.222 3.093c.15.199 2.11 3.22 5.11 4.514.714.308 1.272.492 1.706.63.717.228 1.37.196 1.886.119.575-.085 1.771-.724 2.021-1.422.25-.697.25-1.296.175-1.422-.075-.125-.274-.2-.573-.349z"/></svg>
+    Agendar pelo WhatsApp
+  </a>
+</section>
+
+<!-- ══════════════ SEJA UM CLIENTE FUNDADOR ══════════════ -->
+<section class="founder-section">
+  <div class="container text-center reveal">
+    <span class="section-label">✦ Oportunidade Exclusiva</span>
+    <h2 class="section-title">
+      Seja um<br>
+      <em>Cliente Fundador</em>
+    </h2>
+    <div class="section-divider"></div>
+    <p style="max-width:540px;margin:0 auto;font-size:clamp(15px,3.5vw,18px);color:var(--cinza-claro);line-height:1.7;font-weight:300;">
+      Os primeiros clientes terão condições especiais e benefícios <strong style="color:var(--roxo-claro)">exclusivos</strong> que não estarão disponíveis depois.
+    </p>
+
+    <div class="founder-grid mt-32">
+      <div class="founder-card reveal">
+        <div class="founder-card-icon">🏷️</div>
+        <div>
+          <h3>Preço de <span>Lançamento</span></h3>
+          <p>Condições especiais de inauguração disponíveis apenas para os primeiros que garantirem sua vaga.</p>
+        </div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-card-icon">🤝</div>
+        <div>
+          <h3>Atendimento <span>Personalizado</span></h3>
+          <p>Você será tratado como prioridade desde o primeiro corte — atenção total e dedicação completa ao seu visual.</p>
+        </div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-card-icon">📅</div>
+        <div>
+          <h3>Prioridade nos <span>Agendamentos</span></h3>
+          <p>Clientes fundadores têm prioridade garantida nos agendamentos futuros. Seu horário sempre reservado primeiro.</p>
+        </div>
+      </div>
+      <div class="founder-card reveal">
+        <div class="founder-card-icon">🏆</div>
+        <div>
+          <h3>Benefícios <span>Exclusivos</span></h3>
+          <p>Faça parte do grupo seleto que vai construir essa história junto com a gente desde o começo.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-cta mt-32">
+      <p>Construa essa história <em>com a gente!</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ NÃO É SÓ UM CORTE ══════════════ -->
+<section class="cut-section">
+  <div class="container reveal">
+    <span class="section-label">✦ O que você ganha</span>
+    <div class="cut-big-title">
+      Não é<br>só um
+      <em>Corte.</em>
+    </div>
+
+    <div class="cut-benefits">
+      <div class="cut-benefit">
+        <div class="cut-benefit-dot"></div>
+        Visual Renovado.
+      </div>
+      <div class="cut-benefit">
+        <div class="cut-benefit-dot"></div>
+        Mais Confiança.
+      </div>
+      <div class="cut-benefit">
+        <div class="cut-benefit-dot"></div>
+        Mais Presença.
+      </div>
+    </div>
+
+    <div class="cut-tagline">
+      Sua imagem fala <strong>antes de você.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ BARBEARIA NOVA NA ÁREA ══════════════ -->
+<section class="new-section">
+  <div class="container reveal">
+    <div class="new-title">
+      Barbearia
+      <span class="neon">NOVA</span>
+      na Área!
+    </div>
+
+    <div class="new-list">
+      <div class="new-item">
+        <span class="new-item-icon">🏷️</span>
+        <span class="new-item-text">Promoção de Inauguração</span>
+      </div>
+      <div class="new-item">
+        <span class="new-item-icon">⚡</span>
+        <span class="new-item-text">Poucas Vagas Disponíveis</span>
+      </div>
+      <div class="new-item">
+        <span class="new-item-icon">📅</span>
+        <span class="new-item-text">Agende Agora</span>
+      </div>
+    </div>
+
+    <div class="new-cta">
+      <p>Fale conosco e garanta seu horário!</p>
+      <a href="https://wa.me/5531995946358" target="_blank" class="cta-btn" style="font-size:clamp(14px,3vw,17px);padding:16px 36px;">
+        <svg width="20" height="20" viewBox="0 0 32 32" fill="white"><path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.668 4.61 1.824 6.503L4 29l7.698-1.797A12.93 12.93 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3zm5.47 17.53c-.3-.15-1.772-.874-2.047-.972-.274-.099-.474-.149-.673.149-.2.298-.773.972-.948 1.172-.174.199-.349.224-.648.075-.3-.15-1.264-.466-2.409-1.487-.89-.795-1.49-1.775-1.665-2.074-.174-.3-.018-.461.13-.61.134-.133.3-.348.449-.522.15-.174.2-.298.3-.497.1-.199.05-.373-.025-.522-.075-.149-.673-1.622-.922-2.22-.243-.581-.49-.502-.674-.511l-.573-.01c-.2 0-.523.075-.797.373-.274.298-1.047 1.022-1.047 2.495s1.072 2.894 1.222 3.093c.15.199 2.11 3.22 5.11 4.514.714.308 1.272.492 1.706.63.717.228 1.37.196 1.886.119.575-.085 1.771-.724 2.021-1.422.25-.697.25-1.296.175-1.422-.075-.125-.274-.2-.573-.349z"/></svg>
+        Fale Conosco no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ POR QUE PREÇO ESPECIAL ══════════════ -->
+<section class="price-section">
+  <div class="container reveal">
+    <span class="section-label">✦ Transparência Total</span>
+    <div class="price-title">
+      Por que estamos com<br>
+      <em>Preço Especial?</em>
+    </div>
+    <div class="section-divider" style="margin-top:16px;"></div>
+
+    <p class="price-reason">
+      Porque estamos formando nossa <strong>primeira carteira de clientes</strong> e construindo algo grande. Cada cliente dessa fase fundadora faz parte da nossa história — e queremos que você entre com as melhores condições possíveis.
+    </p>
+
+    <div class="price-highlight">
+      Aproveite enquanto
+      <em>a agenda ainda está aberta.</em>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUER SER UM DOS PRIMEIROS ══════════════ -->
+<section class="first-section">
+  <div class="container reveal">
+    <span class="section-label">✦ Sua Decisão</span>
+    <div class="first-title">
+      Quer ser um dos
+      <em>Primeiros?</em>
+    </div>
+
+    <div class="reply-box">
+      <div class="reply-icon">💬</div>
+      <p>Responda este story com:</p>
+
+      <div class="reply-tag">
+        <span class="reply-scissors">✂</span>
+        <span>EU QUERO</span>
+        <span class="reply-scissors">✂</span>
+      </div>
+
+      <p class="sub">
+        E receba as condições de <strong>lançamento!</strong>
+      </p>
+
+      <a href="https://wa.me/5531995946358?text=EU%20QUERO%20-%20Gomez%20Barbershop%20-%20Paraopeba%2C%20MG" target="_blank" class="cta-btn" style="margin-top:20px;font-size:clamp(14px,3vw,16px);padding:16px 32px;display:flex;justify-content:center;">
+        EU QUERO — Agendar Agora
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-logo">✂ GOMEZ ✂</div>
+  <div class="footer-sub">Barbershop</div>
+  <p>📍 Paraopeba, Minas Gerais</p>
+  <p style="margin-top:8px;">Uma nova experiência está chegando.<br>Vagas limitadas — garanta a sua.</p>
+  <p style="margin-top:20px;font-size:11px;color:#555;letter-spacing:1px;">© 2025 Gomez Barbershop. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = (i % 4) * 0.1 + 's';
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
